@@ -1,0 +1,40 @@
+# R01-T001 Transcript
+# Environment: macOS 27.0.1 (arm64), bash 3.2.57(1)-release
+# User: pradeep
+
+$ type group
+bash: line 7: type: group: not found
+(exit code: 1)
+
+$ group "$USER"
+bash: line 10: group: command not found
+(exit code: 127)
+
+$ groups "$USER"
+staff everyone localaccounts _appserverusr admin _appserveradm com.apple.sharepoint.group.1 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae
+
+$ id -Gn "$USER"
+staff everyone localaccounts _appserverusr admin _appserveradm com.apple.sharepoint.group.1 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae
+
+$ diff -u <(groups "$USER") <(id -Gn "$USER")
+(diff exit code: 0)
+
+$ groups root
+wheel daemon kmem sys tty operator procview procmod everyone staff certusers localaccounts admin com.apple.sharepoint.group.1 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae
+
+$ id -Gn root
+wheel daemon kmem sys tty operator procview procmod everyone staff certusers localaccounts admin com.apple.sharepoint.group.1 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae
+
+$ diff -u <(groups root) <(id -Gn root)
+(diff exit code: 0)
+
+# Neighbouring entry comparison (README.md L2060: "Show uid, gid, group of user")
+$ id "$USER"
+uid=501(pradeep) gid=20(staff) groups=20(staff),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),701(com.apple.sharepoint.group.1),33(_appstore),98(_lpadmin),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae)
+
+$ echo "$UID"
+501
+
+# Conclusion: L2060 (`id username` and `echo $UID`) shows numeric UID, GID, and ID-mapped group details,
+# whereas L2055 (`groups username` / `id -Gn username`) prints only space-separated group names.
+# Leaving L2060 unchanged avoids any overlap or contradiction.
