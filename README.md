@@ -733,9 +733,11 @@ sed 's/A/B/g' filename
 sed "s/aaa=.*/aaa=\/my\/new\/path/g"
 ```
 
-##### Select lines start with string (e.g. 'bbo')
+##### Select lines start with string (e.g. '@S')
 ```bash
 sed -n '/^@S/p'
+# or (tested on macOS 27.0.1 / bash 3.2.57 and Ubuntu 26.10 / bash 5.3.9):
+grep '^@S'
 ```
 ##### Delete lines with string (e.g. 'bbo')
 ```bash
