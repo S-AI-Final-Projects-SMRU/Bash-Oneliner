@@ -2054,12 +2054,13 @@ compgen -g
 
 ##### Show group of user
 ```bash
+# Tested on Ubuntu 26.10 (bash 5.3.9)
 groups username
-# e.g. staff everyone localaccounts _appserverusr admin _appserveradm com.apple.sharepoint.group.1 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae (tested on macOS 27.0.1 / bash 3.2.57 for `pradeep`; GNU/Linux prints `username : group1 group2 ...`)
+# pradeep : pradeep systemd-journal
 
 # or
 id -Gn username
-# e.g. staff everyone localaccounts _appserverusr admin _appserveradm com.apple.sharepoint.group.1 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae
+# pradeep systemd-journal
 ```
 
 ##### Show uid, gid, group of user
