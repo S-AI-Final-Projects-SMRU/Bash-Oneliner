@@ -2059,7 +2059,13 @@ compgen -g
 
 ##### Show group of user
 ```bash
-group username
+# Tested on Ubuntu 26.10 (bash 5.3.9)
+groups username
+# pradeep : pradeep systemd-journal
+
+# or
+id -Gn username
+# pradeep systemd-journal
 ```
 
 ##### Show uid, gid, group of user

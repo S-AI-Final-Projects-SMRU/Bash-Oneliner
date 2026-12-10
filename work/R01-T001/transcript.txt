@@ -1,0 +1,48 @@
+# R01-T001 Transcript
+# Environment: Ubuntu 26.10 (aarch64), bash 5.3.9(1)-release
+# User: pradeep
+
+$ type group
+bash: line 7: type: group: not found
+(exit code: 1)
+
+$ group "$USER"
+bash: line 10: group: command not found
+(exit code: 127)
+
+$ groups "$USER"
+pradeep : pradeep systemd-journal
+
+$ id -Gn "$USER"
+pradeep systemd-journal
+
+$ diff -u <(groups "$USER") <(id -Gn "$USER")
+--- /dev/fd/63	2026-12-07 19:52:16.035863390 +0530
++++ /dev/fd/62	2026-12-07 19:52:16.035863390 +0530
+@@ -1 +1 @@
+-pradeep : pradeep systemd-journal
++pradeep systemd-journal
+(diff exit code: 1)
+
+$ diff -u <(groups "$USER" | sed "s/^pradeep : //") <(id -Gn "$USER")
+(diff exit code: 0)
+
+$ groups root
+root : root
+
+$ id -Gn root
+root
+
+$ diff -u <(groups root | sed "s/^root : //") <(id -Gn root)
+(diff exit code: 0)
+
+# Neighbouring entry comparison (README.md L2060: "Show uid, gid, group of user")
+$ id "$USER"
+uid=501(pradeep) gid=1000(pradeep) groups=1000(pradeep),998(systemd-journal)
+
+$ echo "$UID"
+501
+
+# Conclusion: L2060 (id username and echo $UID) shows numeric UID, GID, and ID-mapped group details,
+# whereas L2055 (groups username / id -Gn username) prints only space-separated group names.
+# Leaving L2060 unchanged avoids any overlap or contradiction.
