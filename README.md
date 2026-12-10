@@ -3513,6 +3513,11 @@ yes anything
 
 # pipe yes to other command
 yes | rm -r large_directory
+# Warning: piping to `rm -r` makes stdin non-interactive, so plain `rm -r` (and even `yes n | rm -r`) skips write-protected file prompts and deletes without asking.
+# Safer/explicit variants (tested on Ubuntu 26.10 / bash 5.3.9 and macOS 27.0.1 / bash 3.2.57):
+yes | rm -ri dir
+# `-i` prompts before every removal (even via a pipe), and `yes` answers 'y' to each prompt (fails on missing paths).
+# Compare with `rm -rf dir`, which never prompts and ignores missing files/arguments.
 ```
 
 ##### Create large dummy file of certain size instantly (e.g. 10GiB)
