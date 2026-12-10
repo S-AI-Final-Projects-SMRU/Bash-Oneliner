@@ -2530,6 +2530,13 @@ uuidgen
 ```bash
 lsblk -io KNAME,TYPE,MODEL,VENDOR,SIZE,ROTA
 #where ROTA means rotational device / spinning hard disks (1 if true, 0 if false)
+# ROTA=0 indicates non-rotational flash/SSD/NVMe; ROTA=1 indicates rotational HDD (or default virtio-blk virtual disk)
+
+# Short form for disk rotational flags (tested on Ubuntu 26.10 / bash 5.3.9):
+lsblk -d -o NAME,ROTA
+# NAME ROTA
+# vda     1
+# vdb     1
 ```
 
 ##### List all PCI (Peripheral Component Interconnect) devices
