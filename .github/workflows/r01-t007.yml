@@ -1,0 +1,33 @@
+name: R01-T007 lsblk CI check
+
+on:
+  push:
+    paths:
+      - 'work/R01-T007/**'
+      - '.github/workflows/r01-t007.yml'
+      - 'README.md'
+  pull_request:
+    paths:
+      - 'work/R01-T007/**'
+      - '.github/workflows/r01-t007.yml'
+      - 'README.md'
+  workflow_dispatch:
+
+jobs:
+  verify-lsblk-entry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract and run README lsblk entry
+        run: |
+          set -euo pipefail
+          bash work/R01-T007/extract.sh 'Print detail of all hard disks' > /tmp/r01_t007_cmd.sh
+          cat /tmp/r01_t007_cmd.sh
+          output="$(bash /tmp/r01_t007_cmd.sh)"
+          printf '%s\n' "$output"
+          header="$(printf '%s\n' "$output" | sed -n '1p')"
+          grep -qw 'KNAME' <<< "$header"
+          grep -qw 'TYPE' <<< "$header"
+          grep -qw 'ROTA' <<< "$header"
