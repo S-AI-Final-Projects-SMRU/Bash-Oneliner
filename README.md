@@ -3427,8 +3427,10 @@ python3 -m http.server
 
 ##### Read user input
 ```bash
-read input
-echo $input
+# Tested on macOS 27.0.1 (bash 3.2.57):
+IFS= read -r input
+printf '%s\n' "$input"
+# `IFS=` preserves leading/trailing spaces, `-r` keeps backslashes literal, and `printf '%s\n' "$input"` avoids word-splitting, globbing, and `-n` flag issues of unquoted `echo $input`.
 ```
 
 ##### Array
