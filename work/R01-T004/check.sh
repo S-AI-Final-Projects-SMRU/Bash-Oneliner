@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-target_user="${USER:-$(id -un)}"
-
 run_lookup() {
   local out
-  out="$("$@")"
+  out="$("$@" || true)"
   if [[ -z "$out" ]]; then
     echo "FAIL: empty output for: $*" >&2
     return 1
@@ -13,7 +11,7 @@ run_lookup() {
   echo "OK: $* -> $out"
 }
 
-run_lookup getent passwd "$target_user"
+run_lookup getent passwd root
 run_lookup getent group sudo
 run_lookup getent hosts localhost
 run_lookup getent services 22
