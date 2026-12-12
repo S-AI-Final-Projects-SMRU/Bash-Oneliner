@@ -3310,6 +3310,14 @@ history -d [line_number]
 ```bash
 # list 5 previous command (similar to `history |tail -n 5` but wont print the history command itself)
 fc -l -5
+
+# list range of commands from 5th-last up to the previous command (tested on Ubuntu 26.10 / bash 5.3.9 and macOS 27.0.1 / bash 3.2.57):
+fc -l -5 -1
+
+# re-run the last command replacing 'old' with 'new' (or `fc -s` to re-run unchanged):
+fc -s old=new
+
+# Note: non-interactive scripts have history off by default (`set +o history`); enable with `set -o history` in scripts if needed.
 ```
 
 ##### Delete current bash command
