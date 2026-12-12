@@ -1,0 +1,34 @@
+# R01-T006 Transcript (Ubuntu 26.10 aarch64, OpenBSD netcat Debian patchlevel 1.238-1)
+
+$ which nc && readlink -f "$(which nc)"
+/usr/bin/nc
+/usr/bin/nc.openbsd
+
+$ time nc -zvw5 example.net 80
+Connection to example.net (104.20.21.8) 80 port [tcp/http] succeeded!
+
+real	0m0.008s
+user	0m0.001s
+sys	0m0.000s
+(exit code: 0)
+
+$ time nc -vw5 example.net 80 </dev/null
+Connection to example.net (104.20.21.8) 80 port [tcp/http] succeeded!
+
+real	0m5.060s
+user	0m0.000s
+sys	0m0.002s
+(exit code: 0)
+
+$ time nc -vw5 example.net 22 </dev/null
+nc: connect to example.net (104.20.21.8) port 22 (tcp) timed out: Operation now in progress
+nc: connect to example.net (172.66.175.59) port 22 (tcp) timed out: Operation now in progress
+nc: connect to example.net (2606:4700:10::6814:1508) port 22 (tcp) failed: Network is unreachable
+nc: connect to example.net (2606:4700:10::ac42:af3b) port 22 (tcp) failed: Network is unreachable
+
+real	0m10.017s
+user	0m0.000s
+sys	0m0.002s
+(exit code: 1)
+
+# Note: example.net resolves to 2 IPv4 + 2 IPv6 addresses, so -w5 waits 5s per IPv4 address (~10.0s total) while IPv6 fails immediately.

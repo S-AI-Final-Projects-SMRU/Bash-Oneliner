@@ -2645,6 +2645,10 @@ nc -vw5 example.net 80
 nc -vw5 example.net 22
 # nc: connect to example.net port 22 (tcp) timed out: Operation now in progress
 # nc: connect to example.net port 22 (tcp) failed: Network is unreachable
+
+# Send a raw HTTP HEAD request (tested on Ubuntu 26.10 / bash 5.3.9):
+printf 'HEAD / HTTP/1.1\r\nHost: example.net\r\nConnection: close\r\n\r\n' | nc -w5 example.net 80
+# HTTP/1.1 403 Forbidden
 ```
 
 ##### Nc as a chat tool!
