@@ -2012,6 +2012,16 @@ getent passwd
 # (e.g. fetch list of grop accounts)
 getent group
 # store in database 'group'
+
+# Targeted lookups following /etc/nsswitch.conf (verbatim output from Ubuntu 26.10 Lima VM / bash 5.3.9; host aliases and sudo members vary by machine):
+getent services 22
+# ssh                   22/tcp
+
+getent hosts localhost
+# ::1             localhost
+
+getent group sudo
+# sudo:x:27:
 ```
 
 ##### Change owner of file
