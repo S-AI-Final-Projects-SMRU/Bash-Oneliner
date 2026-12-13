@@ -31,3 +31,6 @@ jobs:
           grep -qw 'KNAME' <<< "$header"
           grep -qw 'TYPE' <<< "$header"
           grep -qw 'ROTA' <<< "$header"
+
+      - name: Print lsblk -d -o NAME,ROTA
+        run: lsblk -d -o NAME,ROTA

@@ -1,0 +1,19 @@
+=== Heading 1: Print detail of all hard disks ===
+lsblk -io KNAME,TYPE,MODEL,VENDOR,SIZE,ROTA
+#where ROTA means rotational device / spinning hard disks (1 if true, 0 if false)
+# ROTA=0 indicates non-rotational flash/SSD/NVMe; ROTA=1 indicates rotational HDD (or default virtio-blk virtual disk)
+
+# Short form for disk rotational flags (tested on Ubuntu 26.10 / bash 5.3.9):
+lsblk -d -o NAME,ROTA
+# NAME ROTA
+# vda     1
+# vdb     1
+
+=== Heading 2: Get UUID of a disk (e.g. sdb) ===
+lsblk -f /dev/sdb
+
+# or
+sudo blkid /dev/sdb
+
+=== Heading 3: Print/get/trim a range of line (e.g. line 500-5000) ===
+sed -n 500,5000p filename
