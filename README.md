@@ -3295,7 +3295,7 @@ history -d [line_number]
 # list 5 previous command (similar to `history |tail -n 5` but wont print the history command itself)
 fc -l -5
 
-# list range of commands from 5th-last up to the previous command (tested on Ubuntu 26.10 / bash 5.3.9 and macOS 27.0.1 / bash 3.2.57):
+# list range of commands from 5th-last up to the previous command (tested on Ubuntu 26.10 / bash 5.3.9):
 fc -l -5 -1
 
 # re-run the last command replacing 'old' with 'new' (or `fc -s` to re-run unchanged):

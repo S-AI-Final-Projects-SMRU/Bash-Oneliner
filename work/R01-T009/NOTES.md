@@ -3,7 +3,7 @@
 ## Environment Tested
 
 - **Ubuntu VM:** Ubuntu 26.10 (`aarch64`), `GNU bash, version 5.3.9(1)-release`
-- **Session log:** `work/R01-T009/session.log` (recorded via `script -q` using a temporary `HISTFILE`)
+- **Session log:** `work/R01-T009/session.log` (recorded via `script -q` inside the Ubuntu Lima VM using a temporary `HISTFILE`; `pwd` shows `/Users/pradeep/Bash-Oneliner` next to `uname -s` = `Linux` because Lima mounts the macOS host `/Users/pradeep` directory at `/Users/pradeep` inside the Linux VM)
 
 ---
 
@@ -25,18 +25,22 @@ Quoting `man bash` (`fc`):
 
 > *"If last is not specified, it is set to the current command for listing (so that “fc -l -10” prints the last 10 commands) and to first otherwise."*
 
-In Bash, `history | tail -n 5` prints the history list *after* the current `history | tail -n 5` line has already been added, so it includes itself as the last entry. By contrast, when `fc -l -5` runs, `fc` takes `-5` to `-1` (the previous 5 commands before the current `fc` invocation) for listing—so `fc -l -5` does not list itself, though `fc -l -5` does appear afterwards if you run `fc -l -5 -1` or `history`.
+In `man bash` (`fc`), negative numbers are offsets from the current command number, and when listing without `last`, `last` is set to the current command. When `fc -l -5` runs as command `7`, Bash lists the 5 preceding history entries (`2` through `6`) and does not include `7  fc -l -5` itself. By contrast, `history | tail -n 5` prints the history list after `history | tail -n 5` has already been added, so it includes itself as entry `12`. On the next command (`fc -l -5 -1`), entry `7  fc -l -5` falls within `-5` to `-1` (`3` through `7`), so it appears.
 
 ---
 
 ## 3. Why `fc -l -5` Produces Nothing in Non-Interactive Scripts (`set -o history`)
 
-Quoting `man bash` (`HISTORY` / `set`):
+Quoting `man bash` (`set`):
 
-> *"History expansion is enabled by default for interactive shells, and can be disabled using the +H option to the set builtin command ... Non-interactive shells do not perform history expansion by default, but it can be enabled with “set -H”."*
+> *"history: Enable command history, as described above under HISTORY. This option is on by default in interactive shells."*
 
-- By default, **non-interactive shells (scripts and `bash -c ...`) have command history disabled (`set +o history`)**, so running `bash -c 'fc -l -5'` produces **no output** (exit `0` with an empty history list).
-- Inside a script, history recording only starts after `set -o history` is enabled on an earlier line (in `bash --norc -i`, interactive mode enables `set -o history` automatically).
+Quoting `man bash` (`HISTORY`):
+
+> *"When the -o history option to the set builtin is enabled, the shell provides access to the command history, the list of commands previously typed."*
+
+- Because `-o history` is only on by default in interactive shells, **non-interactive shells (scripts and `bash -c ...`) start with command history disabled (`set +o history`)**, so running `bash -c 'fc -l -5'` produces **no output** (exit `0` with an empty history list).
+- Inside a script, history recording only starts after `set -o history` is enabled on an earlier line (in `bash --norc -i`, interactive mode enables `-o history` automatically).
 
 ---
 
