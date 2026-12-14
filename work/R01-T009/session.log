@@ -1,0 +1,56 @@
+Script started on 2026-12-11 22:30:42+05:30 [COMMAND="HISTFILE="/tmp/tmp.zugrWgd8Lw" PS1="bash$ " bash --norc -i" <not executed on terminal>]
+echo cmd_one
+echo cmd_two
+pwd
+uname -s
+echo cmd_five
+echo old_value
+fc -l -5
+fc -l -5 -1
+echo old_value
+fc -s
+fc -s old=new
+history | tail -n 5
+exit
+bash$ echo cmd_one
+cmd_one
+bash$ echo cmd_two
+cmd_two
+bash$ pwd
+/Users/pradeep/Bash-Oneliner
+bash$ uname -s
+Linux
+bash$ echo cmd_five
+cmd_five
+bash$ echo old_value
+old_value
+bash$ fc -l -5
+2	 echo cmd_two
+3	 pwd
+4	 uname -s
+5	 echo cmd_five
+6	 echo old_value
+bash$ fc -l -5 -1
+3	 pwd
+4	 uname -s
+5	 echo cmd_five
+6	 echo old_value
+7	 fc -l -5
+bash$ echo old_value
+old_value
+bash$ fc -s
+echo old_value
+old_value
+bash$ fc -s old=new
+echo new_value
+new_value
+bash$ history | tail -n 5
+    8  fc -l -5 -1
+    9  echo old_value
+   10  echo old_value
+   11  echo new_value
+   12  history | tail -n 5
+bash$ exit
+exit
+
+Script done on 2026-12-11 22:30:42+05:30 [COMMAND_EXIT_CODE="0"]
